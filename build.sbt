@@ -4,7 +4,7 @@
 // A SHA-256 accelerator for JOP, as a component of its own: jop-spinalhdl's
 // commands build it into a design from a link in its components/ folder. This
 // build is for the component's own tests, and takes jop-spinalhdl as source from
-// the checkout beside this one. Its microcode must be built (make -C asm).
+// the checkout beside this one. Its microcode must be built (make -C asm all).
 lazy val jop = ProjectRef(file("../jop-spinalhdl"), "root")
 
 lazy val sha256 = (project in file("."))

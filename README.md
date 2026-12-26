@@ -11,9 +11,10 @@ With jop-spinalhdl checked out beside this:
 ```bash
 cd ../jop-spinalhdl
 ln -s ../../jop-sha256 components/sha256
+make -C asm all                     # JOP's microcode, once in a checkout
 make -C java JOP_PRESET=ep4cgx150Sha256 tools runtime
 make -C java/apps/Small JOP_PRESET=ep4cgx150Sha256 APP_PKG=sha256 APP_NAME=Sha256Test
-.github/scripts/jopsim-differential.sh Small Sha256Test "SHA256 OK 10 checks"   # with JOP_PRESET set
+JOP_PRESET=ep4cgx150Sha256 .github/scripts/jopsim-differential.sh Small Sha256Test "SHA256 OK 10 checks"
 make -C fpga/qmtech-ep4cgx150-sdram generate build program CFG=ep4cgx150Sha256
 ```
 
@@ -60,7 +61,7 @@ putting them into words.
 | `sbt test` | the unit against Java's own SHA-256, on 151 lengths; START, lost words, the interrupt |
 | `Sha256Test` | 10 checks through the library, the same in JopSim, on the RTL and on the board |
 
-`sbt test` needs jop-spinalhdl beside this, with its microcode built (`make -C asm`).
+`sbt test` needs jop-spinalhdl beside this, with its microcode built (`make -C asm all`).
 
 ## Licence
 
