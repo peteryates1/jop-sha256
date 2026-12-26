@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Peter Yates
+
+# ep4cgx150Sha256 -- jop-spinalhdl's ep4cgx150Serial with the SHA-256 accelerator.
+
+assembly = "qmtech-ep4cgx150-db-v4"
+
+[[systems]]
+name = "main"
+memory = "sdr"
+bootMode = "Serial"
+clkFreq = "80 MHz"
+
+[systems.coreConfig]
+bytecodes = { idiv = "hw", irem = "hw" }
+
+[systems.coreConfig.memConfig]
+hasBackendFill = true
+hasCardTable = true
+cardTableBudgetBytes = 16384
+
+[systems.devices.uart]
+type = "uart"
+part = "CP2102N"
+
+[systems.devices.sha256]
+type = "sha256.Sha256Type"
+
+[[systems.plls]]
+reference = "CLK50M"
+outputs = [
+  { role = "System", mhz = 80 },
+  { role = "Sdram", mhz = 80, phasePs = -3000 },
+]
+module = "ep4cgx150_pll"
+instance = "pll"
